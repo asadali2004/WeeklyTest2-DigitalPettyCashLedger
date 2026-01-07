@@ -1,0 +1,46 @@
+﻿Algorithm: Digital Petty Cash Ledger
+
+1. Start Application
+
+2. Initialize an Income Ledger → Ledger<IncomeTransaction>
+
+3. Initialize an Expense Ledger → Ledger<ExpenseTransaction>
+
+4. Create an IncomeTransaction
+
+	Amount = 500
+
+	Source = "Main Cash"
+
+5. Add income entry to Income Ledger
+
+6. Create multiple ExpenseTransaction
+
+	Expense 1: Amount = 20, Category = "Stationery"
+
+	Expense 2: Amount = 15, Category = "Team Snacks"
+
+7. Add expense entries to Expense Ledger
+
+8. Calculate:
+
+	Total Income
+
+	Total Expenses
+
+9. Compute Net Balance
+
+	Net Balance = Total Income - Total Expenses
+
+
+10. Display:
+
+	Individual transaction summaries (polymorphism)
+
+	Total income
+
+	Total expense
+
+	Net balance
+
+11. End Application
