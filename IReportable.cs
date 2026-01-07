@@ -4,12 +4,7 @@ using System.Text;
 
 namespace DigitalPettyCashLedger
 {
-    /// <summary>
-    /// Defines a contract for objects that can provide a textual summary of their state or contents.
-    /// </summary>
-    /// <remarks>Implementations should return a concise, human-readable description that represents the
-    /// object's key information. This interface is typically used to enable reporting or logging functionality across
-    /// diverse object types.</remarks>
+    // The IReportable interface defines a contract for generating summary reports.
     public interface IReportable
     {
         string GetSummary();

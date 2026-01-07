@@ -5,21 +5,23 @@ using System.Linq;
 namespace DigitalPettyCashLedger
 {
     /// <summary>
-    /// Represents a collection of transactions, providing methods to add entries and retrieve transaction data.
+    /// Represents a ledger that stores and manages a collection of transaction entries of a specified type.
     /// </summary>
-    /// <remarks>Use this class to store and manage a set of transactions of a specific type. The ledger
-    /// maintains all entries in memory and provides methods to query transactions by date, calculate the total amount,
-    /// and retrieve all entries. This class is not thread-safe.</remarks>
-    /// <typeparam name="T">The type of transaction contained in the ledger. Must derive from <see cref="Transaction"/>.</typeparam>
+    /// <remarks>The Ledger<T> class provides methods to add new transaction entries and retrieve transactions
+    /// by date or as a complete list. It is designed to work with any transaction type that derives from Transaction,
+    /// allowing for flexible use in various financial or record-keeping scenarios.</remarks>
+    /// <typeparam name="T">The type of transaction stored in the ledger. Must inherit from the Transaction class.</typeparam>
     public class Ledger<T> where T : Transaction
     {
-        private readonly List<T> entries = new();
+        private readonly List<T> entries = new(); // Internal list to store transaction entries
 
+        // Add a new transaction entry to the ledger
         public void AddEntry(T entry)
         {
             entries.Add(entry);
         }
 
+        // Retrieve transactions by date
         public List<T> GetTransactionsByDate(DateTime date)
         {
             return entries
@@ -27,7 +29,7 @@ namespace DigitalPettyCashLedger
                 .ToList();
         }
 
-        
+        // Retrieve all transactions in the ledger
         public IReadOnlyList<T> GetAll()
         {
             return entries.AsReadOnly();
