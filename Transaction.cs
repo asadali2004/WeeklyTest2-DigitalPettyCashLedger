@@ -20,7 +20,6 @@ namespace DigitalPettyCashLedger
         public decimal Amount { get; set; } // Amount of the transaction
         public string Description { get; set; } // Description of the transaction
 
-
         // Constructor
         protected Transaction(int id, decimal amount, string description)
         {
